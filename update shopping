@@ -1,0 +1,37 @@
+create database shopping;
+use shopping;
+create table shopping(
+  shopcode int primary key,
+  shopname varchar(20),
+  productname varchar(30),
+  productprice int
+);
+insert into shopping values(1,'ss','waterbottle',200),(2,'kavi','pencil',20),(3,'maha','eraser',10);
+select*from shopping;
+output 
+ shopcode  shopname  productname   productprice 
+ 
+ 1         ss        waterbottle  200          
+ 2         kavi      pencil       20           
+ 3         maha      eraser       10           
+
+SET SQL_SAFE_UPDATES=0;
+update shopping set productprice=500 where productname='waterbottle';
+select*from shopping;
+output 
+ shopcode  shopname  productname  productprice 
+
+ 1         ss        waterbottle  500          
+ 2         kavi      pencil       20           
+ 3         maha      eraser       10           
+
+alter table shopping add PRODUCTID int;
+select*from shopping;
+output 
+ shopcode  shopname  productname productprice PRODUCTID 
+
+ 1         ss        waterbottle  500           NULL      
+ 2         kavi      pencil       20            NULL      
+ 3         maha      eraser       10            NULL      
+
+
